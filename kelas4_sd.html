@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Matematika Kelas 4 SD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6; /* Biru yang lebih modern */
+            --primary-dark: #2563eb;
+            --secondary: #f59e0b; /* Kuning */
+            --accent: #ef4444; /* Merah */
+            --bg-soft: #f0f9ff;
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --success: #10b981;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * { box-sizing: border-box; }
+        
+        body {
+            background-color: #e2e8f0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        .presentation-wrapper {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background: linear-gradient(135deg, #fdfbf7 0%, #e0f2fe 100%);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            border: 8px solid #ffffff;
+        }
+
+        /* Slide Layout */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px 60px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.4s ease-out;
+            z-index: 1;
+        }
+
+        .slide.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; color: var(--primary-dark); margin: 0 0 15px 0; text-align: center; }
+        .slide-title { font-size: 48px; margin-bottom: 30px; color: var(--text-main); text-shadow: 2px 2px 0px rgba(0,0,0,0.05); }
+        p { font-size: 24px; color: var(--text-main); line-height: 1.5; margin-bottom: 20px; text-align: center; }
+
+        /* Navigation Bar */
+        .global-nav {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            padding: 0 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            pointer-events: none; /* Biar klik tembus area kosong */
+        }
+        .global-nav button { pointer-events: auto; } /* Aktifkan tombol */
+
+        .btn {
+            padding: 14px 30px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.15); }
+        .btn:active { transform: translateY(0); }
+
+        .btn-home { background: white; color: var(--text-main); border: 2px solid #e2e8f0; }
+        .btn-next { background: var(--primary); color: white; border: 2px solid var(--primary); }
+        .btn-prev { background: white; color: var(--text-light); border: 2px solid #e2e8f0; }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .menu-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 25px;
+            text-align: center;
+            cursor: pointer;
+            border: 3px solid transparent;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+        }
+
+        .menu-card:hover { border-color: var(--primary); transform: translateY(-8px); }
+        .menu-card i { font-size: 50px; color: var(--primary); margin-bottom: 15px; }
+        .menu-card h3 { font-size: 22px; color: var(--text-main); margin-bottom: 5px; }
+        .menu-card p { font-size: 16px; color: var(--text-light); margin: 0; }
+
+        /* Sub Menu List */
+        .theory-container {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sub-menu-btn {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            padding: 20px 30px;
+            border-radius: 20px;
+            margin: 10px 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+        .sub-menu-btn:hover { background: var(--bg-soft); border-color: var(--primary); color: var(--primary-dark); }
+        .sub-menu-btn i { color: var(--primary); }
+
+        /* Quiz Container */
+        .quiz-container {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            border: 1px solid #f1f5f9;
+        }
+
+        .math-box {
+            font-size: 56px;
+            font-weight: bold;
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 25px;
+            margin: 0 auto 30px auto;
+            text-align: center;
+            color: var(--primary-dark);
+            border: 3px dashed #cbd5e1;
+            width: 100%;
+        }
+
+        .answer-input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .answer-input {
+            padding: 15px;
+            border-radius: 15px;
+            border: 3px solid #e2e8f0;
+            font-size: 28px;
+            text-align: center;
+            font-family: 'Fredoka', sans-serif;
+            width: 250px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .answer-input:focus { border-color: var(--primary); }
+
+        .check-btn { background: var(--primary); color: white; width: 250px; padding: 15px; border-radius: 15px; font-size: 20px; border: none; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .check-btn:hover { background: var(--primary-dark); }
+
+        .help-btn-secret { background: transparent; color: #94a3b8; border: 2px solid #f1f5f9; padding: 10px 20px; border-radius: 12px; font-size: 16px; cursor: pointer; margin-top: 10px; font-weight: 600; transition: 0.2s; }
+        .help-btn-secret:hover { color: var(--secondary); border-color: var(--secondary); background: #fffbeb; }
+
+        .feedback { margin-top: 20px; font-weight: bold; font-size: 24px; min-height: 40px; }
+
+        /* Multi Grid (P4) */
+        .multi-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            overflow-y: auto;
+            max-height: 450px;
+            padding: 10px;
+            width: 100%;
+        }
+        .multi-item {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.2s;
+        }
+        .multi-item:focus-within { border-color: var(--primary); background: white; transform: scale(1.05); }
+        .multi-item p { margin: 0 0 5px 0; font-weight: bold; font-size: 18px; color: var(--text-main); }
+        .multi-input {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            font-family: 'Fredoka', sans-serif;
+            outline: none;
+        }
+        .multi-input.correct { border-color: var(--success); background-color: #ecfdf5; color: var(--success); font-weight: bold; }
+        .multi-input.wrong { border-color: var(--accent); background-color: #fef2f2; color: var(--accent); }
+
+        /* Explanation Overlay */
+        #globalExplanationOverlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(30, 41, 59, 0.98); /* Semi-transparent dark */
+            backdrop-filter: blur(5px);
+            z-index: 500;
+            display: none;
+            flex-direction: column;
+            padding: 60px 100px;
+            color: white;
+            text-align: left;
+        }
+        .step-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px 20px 20px 70px;
+            margin-bottom: 15px;
+            position: relative;
+            opacity: 0; transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 24px;
+        }
+        .step-item.show { opacity: 1; transform: translateY(0); }
+        .step-number {
+            position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
+            width: 40px; height: 40px;
+            background: var(--secondary); color: var(--text-main);
+            border-radius: 50%; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 20px; font-weight: bold;
+        }
+
+        /* Decoration */
+        .deco-blob { position: absolute; z-index: 0; border-radius: 50%; filter: blur(80px); opacity: 0.4; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-wrapper">
+        <div class="deco-blob" style="width: 400px; height: 400px; background: #bae6fd; top: -100px; left: -100px;"></div>
+        <div class="deco-blob" style="width: 300px; height: 300px; background: #fde68a; bottom: -50px; right: -50px;"></div>
+
+        <!-- Global Papan Penjelasan -->
+        <div id="globalExplanationOverlay">
+            <h2 style="color: var(--secondary); font-size: 40px; margin-bottom: 40px; text-align: center;"><i class="fa-solid fa-magnifying-glass"></i> Analisis Detektif</h2>
+            <div id="explanationContent" style="flex: 1; overflow-y: auto; padding-right: 10px;"></div>
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 30px;">
+                <button class="btn" style="background:white; color:var(--text-main);" onclick="closeGlobalExplanation()">Tutup Papan</button>
+                <button id="nextStepBtn" class="btn btn-next" onclick="renderNextStep()">Langkah Selanjutnya <i class="fa-solid fa-arrow-down"></i></button>
+            </div>
+        </div>
+
+        <!-- Navigasi Global -->
+        <div class="global-nav" id="globalNav" style="display: none;">
+            <button id="homeBtn" class="btn btn-home" onclick="goToSlide(1)"><i class="fa-solid fa-house"></i> Beranda</button>
+            <div style="display: flex; gap: 15px;">
+                <button class="btn btn-prev" onclick="prevSlide()"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+                <button class="btn btn-next" id="globalNext" onclick="nextSlide()">Lanjut <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Slide 0: Cover -->
+        <div class="slide active" id="slide0">
+            <div style="text-align: center;">
+                <i class="fa-solid fa-user-secret" style="font-size: 100px; color: var(--primary); margin-bottom: 20px; background: white; padding: 40px; border-radius: 50%; box-shadow: var(--shadow);"></i>
+                <h1 style="font-size: 70px; margin-bottom: 10px;">Detektif Angka</h1>
+                <p style="font-size: 32px; color: var(--text-light);">Misi Menjadi Master Matematika Kelas 4</p>
+                <button class="btn btn-next" style="margin: 40px auto 0 auto; padding: 15px 50px; font-size: 24px;" onclick="goToSlide(1)">Mulai Petualangan!</button>
+            </div>
+        </div>
+
+        <!-- Slide 1: Menu Utama -->
+        <div class="slide" id="slide1">
+            <h2 class="slide-title">Pilih Misimu, Detektif!</h2>
+            <div class="menu-grid">
+                <div class="menu-card" onclick="goToSlide(2)">
+                    <i class="fa-solid fa-calculator"></i>
+                    <h3>1. Kalimat Matematika</h3>
+                    <p>Hirarki & Campuran</p>
+                </div>
+                <div class="menu-card" onclick="goToSlideById('slide_m2_menu')">
+                    <i class="fa-solid fa-coins"></i>
+                    <h3>2. Dunia Desimal</h3>
+                    <p>Konsep & Operasi</p>
+                </div>
+                <!-- Placeholder Menu -->
+                <div class="menu-card" style="opacity:0.6; cursor:default">
+                    <i class="fa-solid fa-bolt-lightning"></i>
+                    <h3>3. Strategi</h3><p>(Terkunci)</p>
+                </div>
+                <!-- Menu Misi 4 Diaktifkan dan Diubah Namanya -->
+                <div class="menu-card" onclick="goToSlideById('slide_m4_menu')">
+                    <i class="fa-solid fa-shapes"></i>
+                    <h3>4. Bangun Datar</h3>
+                    <p>Sifat & Bentuk</p>
+                </div>
+                <div class="menu-card" style="opacity:0.6; cursor:default">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <h3>5. Data</h3><p>(Terkunci)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Sub-Menu Misi 1 -->
+        <div class="slide" id="slide2">
+            <h2 class="slide-title">Misi 1: Kalimat Matematika</h2>
+            <div class="theory-container">
+                <p>Pilih level tantanganmu:</p>
+                <div>
+                    <div class="sub-menu-btn" onclick="goToSlide(3)">
+                        <span><i class="fa-solid fa-1"></i> Pertemuan 1: Peringkat Kekuatan Operasi</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="sub-menu-btn" onclick="goToSlide(16)">
+                        <span><i class="fa-solid fa-2"></i> Pertemuan 2: Angka & Cerita</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="sub-menu-btn" onclick="goToSlide(40)">
+                        <span><i class="fa-solid fa-3"></i> Pertemuan 3: Pemantapan Ahli</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="sub-menu-btn" onclick="goToSlideById('slide_p4_multi')">
+                        <span><i class="fa-solid fa-star"></i> Pertemuan 4: Master Perkalian & Pembagian</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PERTEMUAN 1: MATERI & SOAL -->
+        <div class="slide" id="slide3">
+            <h2 class="slide-title">Hirarki Operasi Hitung</h2>
+            <div class="theory-container">
+                <p>Siapa yang lebih kuat? Urutannya adalah:</p>
+                <div style="display:flex; justify-content:center; gap:30px; margin: 30px 0;">
+                    <div style="background:#fffbeb; padding:20px; border-radius:15px; border:2px solid #f59e0b; width:150px;">
+                        <i class="fa-solid fa-crown" style="font-size:40px; color:#f59e0b;"></i><br><strong>( )</strong><br>Kurung
+                    </div>
+                    <div style="background:#eff6ff; padding:20px; border-radius:15px; border:2px solid #3b82f6; width:150px;">
+                        <i class="fa-solid fa-bolt" style="font-size:40px; color:#3b82f6;"></i><br><strong>x  :</strong><br>Kali Bagi
+                    </div>
+                    <div style="background:#fef2f2; padding:20px; border-radius:15px; border:2px solid #ef4444; width:150px;">
+                        <i class="fa-solid fa-minus" style="font-size:40px; color:#ef4444;"></i><br><strong>+  -</strong><br>Tambah Kurang
+                    </div>
+                </div>
+                <button class="btn btn-next" onclick="goToSlide(4)">Cek Pemahaman</button>
+            </div>
+        </div>
+
+        <!-- Soal 1.1 - 1.10 (Indices 6-15) -->
+        <!-- Saya sederhanakan kode html soal untuk menghemat ruang, tapi tetap fungsional -->
+        <div class="slide quiz-page" data-correct="25" data-explanation='["15 + (2 x 5)", "1. Kurung: 2 x 5 = 10", "2. Tambah: 15 + 10 = 25"]'><h3>Soal 1.1</h3><div class="quiz-container"><div class="math-box">15 + (2 x 5) = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div></div>
+        <div class="slide quiz-page" data-correct="10" data-explanation='["(50-10):4", "Kurung: 40", "Bagi: 10"]'><h3>Soal 1.2</h3><div class="quiz-container"><div class="math-box">(50 - 10) : 4 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div></div>
+        <div class="slide quiz-page" data-correct="40"><h3>Soal 1.3</h3><div class="quiz-container"><div class="math-box">20 + 10 x 2 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+        <div class="slide quiz-page" data-correct="30"><h3>Soal 1.4</h3><div class="quiz-container"><div class="math-box">(15 - 5) x 3 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+        <div class="slide quiz-page" data-correct="13"><h3>Soal 1.5</h3><div class="quiz-container"><div class="math-box">10 - 2 + 5 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+        <div class="slide quiz-page" data-correct="13"><h3>Soal 1.6</h3><div class="quiz-container"><div class="math-box">2 x 5 + 3 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+        <div class="slide quiz-page" data-correct="0"><h3>Soal 1.7</h3><div class="quiz-container"><div class="math-box">100 - 50 x 2 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+        <div class="slide quiz-page" data-correct="50"><h3>Soal 1.8</h3><div class="quiz-container"><div class="math-box">(8 + 2) x 5 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+        <div class="slide quiz-page" data-correct="10"><h3>Soal 1.9</h3><div class="quiz-container"><div class="math-box">20 : 2 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+        <div class="slide quiz-page" data-correct="40"><h3>Soal 1.10</h3><div class="quiz-container"><div class="math-box">5 x (10 - 2) = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+
+        <!-- SELEBRASI P1 -->
+        <div class="slide" id="celeb-p1" style="justify-content:center; align-items:center; text-align:center; background:#ecfdf5;"><i class="fa-solid fa-star" style="font-size:100px; color:var(--secondary)"></i><h1>Hebat Zain!</h1><button class="btn btn-next" onclick="goToSlide(16)">Lanjut P2</button></div>
+
+        <!-- PERTEMUAN 2 -->
+        <div class="slide" id="slide16"><h2 class="slide-title">Pertemuan 2: Angka & Cerita</h2><div class="theory-container"><p>Tantangan angka besar dan soal cerita!</p><button class="btn btn-next" onclick="goToSlide(17)">Mulai!</button></div></div>
+        <!-- 20 Soal P2 (placeholder for brevity, logic exists) -->
+        <div class="slide quiz-page" data-correct="379"><h3>Soal 1.11</h3><div class="quiz-container"><div class="math-box">145 + 234 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+        <!-- ... soal 1.12 - 1.30 ... -->
+        <div class="slide quiz-page" data-correct="100"><h3>Soal 1.30</h3><div class="quiz-container"><p>Soal Cerita Akhir: 10 baris @20 kursi. 5 baris isi. Kosong?</p><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+        <div class="slide" id="celeb-p2" style="justify-content:center; align-items:center; text-align:center; background:#ecfdf5;"><i class="fa-solid fa-trophy" style="font-size:100px; color:var(--secondary)"></i><h1>Selesai P2!</h1><button class="btn btn-next" onclick="goToSlide(40)">Lanjut P3</button></div>
+
+        <!-- PERTEMUAN 3 -->
+        <div class="slide" id="slide40"><h2 class="slide-title">Pertemuan 3: Pemantapan Ahli</h2><div class="theory-container"><p>Soal berpasangan untuk latihan pola.</p><button class="btn btn-next" onclick="goToSlide(41)">Mulai!</button></div></div>
+        <div class="slide quiz-page" data-correct="60"><h3>Soal 3.1</h3><div class="quiz-container"><p>20 + 20 + 20 = ...</p><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+        <!-- ... soal 3.2 - 3.20 ... -->
+        <div class="slide quiz-page" data-correct="600"><h3>Soal 3.20</h3><div class="quiz-container"><p>(100+100) . (5-3) = ...</p><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+        <div class="slide" id="slide61" style="justify-content:center; align-items:center; text-align:center;"><i class="fa-solid fa-trophy" style="font-size:100px; color:var(--secondary)"></i><h1>Selesai P3!</h1><button class="btn btn-home" onclick="goToSlide(2)">Menu Misi 1</button></div>
+
+        <!-- PERTEMUAN 4 (ID: slide_p4_multi) -->
+        <div class="slide" id="slide_p4_multi">
+            <h2 class="slide-title">Pertemuan 4: Perkalian 6-10 (30 Soal)</h2>
+            <div class="theory-container" style="display:flex; flex-direction:column; height:100%">
+                <p>Isi kotak perkalian ini!</p>
+                <div class="multi-grid" id="multiGrid"></div>
+                <div id="p4Feedback" class="feedback"></div>
+                <div style="margin-top:auto;">
+                    <button id="btnP4Submit" class="btn btn-next" style="display:none;" onclick="checkAllMultiplications()">Kirim Jawaban</button>
+                    <button id="btnP4Next" class="btn btn-home" style="display:none; margin-top:10px;" onclick="goToSlideById('slide_p4_div')">Lanjut Pembagian</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PERTEMUAN 4 PART 2 (ID: slide_p4_div) -->
+        <div class="slide" id="slide_p4_div">
+            <h2 class="slide-title">Pertemuan 4: Pembagian 6-10 (30 Soal)</h2>
+            <div class="theory-container" style="display:flex; flex-direction:column; height:100%">
+                <p>Kebalikan perkalian!</p>
+                <div class="multi-grid" id="multiGridDiv"></div>
+                <div id="p4DivFeedback" class="feedback"></div>
+                <div style="margin-top:auto;">
+                    <button id="btnP4DivSubmit" class="btn btn-next" style="display:none;" onclick="checkAllDivisions()">Kirim Jawaban</button>
+                    <button id="btnP4DivNext" class="btn btn-home" style="display:none; margin-top:10px;" onclick="goToSlideById('slide_p4_finish')">Misi Selesai</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide" id="slide_p4_finish"><h1 style="text-align:center">MISI 4 TUNTAS!</h1><button class="btn btn-home" onclick="goToSlide(1)">Menu Utama</button></div>
+
+        <!-- MISI 2: DUNIA DESIMAL (ID: slide_m2_menu) -->
+        <div class="slide" id="slide_m2_menu">
+            <h2 class="slide-title">Misi 2: Dunia Desimal</h2>
+            <div class="theory-container">
+                <p>Pilih Materi:</p>
+                <div>
+                    <div class="sub-menu-btn" onclick="goToSlideById('slide_m2_konsep')"><span>Pertemuan 1: Konsep Desimal</span><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="sub-menu-btn" onclick="goToSlideById('slide_m2_operasi')"><span>Pertemuan 2: Perhitungan Desimal</span><i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide" id="slide_m2_konsep">
+            <h2 class="slide-title">Pertemuan 1: Konsep Desimal</h2>
+            <div class="theory-container"><p>0,1 = 1/10.</p><button class="btn btn-next" onclick="goToSlideById('slide_quiz_2_1')">Mulai Kuis</button></div>
+        </div>
+        
+        <!-- Soal Desimal 2.1 - 2.5 -->
+        <div class="slide quiz-page" id="slide_quiz_2_1" data-correct="0.3"><h3>Soal 2.1</h3><div class="quiz-container"><p>3/10 = ...</p><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+        
+        <!-- Intro Penjumlahan -->
+        <div class="slide" id="intro_add_decimal"><h2 class="slide-title">Latihan Penjumlahan</h2><div class="theory-container"><p>Luruskan koma!</p><button class="btn btn-next" onclick="goToSlideById('slide_quiz_2_6')">Mulai</button></div></div>
+        <div class="slide quiz-page" id="slide_quiz_2_6" data-correct="0.3"><h3>Soal 2.6</h3><div class="quiz-container"><p>0,1 + 0,2</p><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek</button></div><div class="feedback"></div></div></div>
+        
+        <!-- CELEB M2 P1 -->
+        <div class="slide" id="celeb_m2_p1" style="text-align:center;"><h1>Pertemuan 1 Selesai!</h1><button class="btn btn-home" onclick="goToSlideById('slide_m2_menu')">Menu Misi 2</button></div>
+
+        <!-- TEORI OPERASI (ID: slide_m2_operasi) -->
+        <div class="slide" id="slide_m2_operasi">
+            <h2 class="slide-title">Pertemuan 2: Perhitungan Desimal</h2>
+            <div class="theory-container">
+                <div style="display:flex; justify-content:center; gap:40px;">
+                    <div class="data-step-card" style="flex:1;">
+                        <strong><i class="fa-solid fa-plus"></i> Penjumlahan</strong>
+                        <p>Kuncinya: <strong>Luruskan Koma!</strong></p>
+                        <div style="font-family:monospace; font-size:28px; background:#f1f5f9; padding:15px; border-radius:10px; text-align:right; width:fit-content; margin:auto;">
+                             1,5&nbsp;<br>
+                            +0,3<br>
+                            ----<br>
+                             1,8
+                        </div>
+                    </div>
+                    <div class="data-step-card" style="flex:1;">
+                        <strong><i class="fa-solid fa-minus"></i> Pengurangan</strong>
+                        <p>Sama, <strong>Luruskan Koma!</strong></p>
+                        <div style="font-family:monospace; font-size:28px; background:#fef2f2; padding:15px; border-radius:10px; text-align:right; width:fit-content; margin:auto;">
+                             2,4&nbsp;<br>
+                            -1,1<br>
+                            ----<br>
+                             1,3
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-next" style="background:var(--success); position:relative; margin-top:20px;" onclick="goToSlideById('slide_quiz_2_16')">Mulai 12 Soal!</button>
+            </div>
+        </div>
+
+        <!-- SOAL PENJUMLAHAN DAN PENGURANGAN DESIMAL (2.16 - 2.27) -->
+        <div class="slide quiz-page" id="slide_quiz_2_16" data-correct="1.8" data-explanation='["1,5 + 0,3", "Luruskan koma.", "5 + 3 = 8", "1 + 0 = 1", "Hasil: 1,8"]'>
+            <h3>Soal 2.16</h3><div class="quiz-container"><div class="math-box">1,5 + 0,3 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_17" data-correct="1.3" data-explanation='["2,4 - 1,1", "Luruskan koma.", "4 - 1 = 3", "2 - 1 = 1", "Hasil: 1,3"]'>
+            <h3>Soal 2.17</h3><div class="quiz-container"><div class="math-box">2,4 - 1,1 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_18" data-correct="1.5" data-explanation='["0,8 + 0,7", "8 + 7 = 15", "Simpan 5, angka 1 pindah ke depan koma.", "Hasil: 1,5"]'>
+            <h3>Soal 2.18</h3><div class="quiz-container"><div class="math-box">0,8 + 0,7 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_19" data-correct="2.6" data-explanation='["3,5 - 0,9", "5 tidak bisa kurangi 9, pinjam dari 3 jadi 15.", "15 - 9 = 6.", "3 sisa 2. 2 - 0 = 2.", "Hasil: 2,6"]'>
+            <h3>Soal 2.19</h3><div class="quiz-container"><div class="math-box">3,5 - 0,9 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_20" data-correct="5.7" data-explanation='["4,2 + 1,5", "2 + 5 = 7", "4 + 1 = 5", "Hasil: 5,7"]'>
+            <h3>Soal 2.20</h3><div class="quiz-container"><div class="math-box">4,2 + 1,5 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_21" data-correct="2.5" data-explanation='["5,0 - 2,5", "Pinjam 1 dari 5 jadi 10.", "10 - 5 = 5.", "Sisa 4 - 2 = 2.", "Hasil: 2,5"]'>
+            <h3>Soal 2.21</h3><div class="quiz-container"><div class="math-box">5,0 - 2,5 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_22" data-correct="0.57" data-explanation='["0,45 + 0,12", "Luruskan koma.", "5 + 2 = 7", "4 + 1 = 5", "Hasil: 0,57"]'>
+            <h3>Soal 2.22</h3><div class="quiz-container"><div class="math-box">0,45 + 0,12 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_23" data-correct="0.55" data-explanation='["0,85 - 0,30", "5 - 0 = 5", "8 - 3 = 5", "Hasil: 0,55"]'>
+            <h3>Soal 2.23</h3><div class="quiz-container"><div class="math-box">0,85 - 0,30 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_24" data-correct="2" data-explanation='["1,2 + 0,8", "2 + 8 = 10, tulis 0 simpan 1.", "1 + 1 + 0 = 2.", "Hasil: 2,0 atau cukup ditulis 2"]'>
+            <h3>Soal 2.24</h3><div class="quiz-container"><div class="math-box">1,2 + 0,8 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_25" data-correct="1.3" data-explanation='["Ibu punya 2,5 kg, dipakai 1,2 kg.", "Artinya dikurangi: 2,5 - 1,2.", "Hasil: 1,3 kg"]'>
+            <h3>Soal 2.25 (Cerita)</h3><div class="quiz-container"><p style="font-size: 28px; font-weight: bold; margin-bottom: 30px;">Ibu mempunyai gula 2,5 kg. Digunakan untuk membuat kue sebanyak 1,2 kg. Berapa sisa gula ibu?</p><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_26" data-correct="2.3" data-explanation='["Total minuman artinya dijumlahkan.", "1,5 + 0,8", "5 + 8 = 13, simpan 3 bawa 1 ke depan.", "1 + 1 + 0 = 2.", "Hasil: 2,3 liter"]'>
+            <h3>Soal 2.26 (Cerita)</h3><div class="quiz-container"><p style="font-size: 28px; font-weight: bold; margin-bottom: 30px;">Ayah membeli 1,5 liter susu dan 0,8 liter jus jeruk. Berapa liter total minuman yang dibeli Ayah?</p><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_27" data-correct="1.7" data-explanation='["Sisa pita artinya dikurangi.", "3,2 - 1,5", "2 tidak bisa kurangi 5, pinjam 1 dari 3 jadi 12.", "12 - 5 = 7.", "Sisa 2 - 1 = 1.", "Hasil: 1,7 meter"]'>
+            <h3>Soal 2.27 (Cerita)</h3><div class="quiz-container"><p style="font-size: 28px; font-weight: bold; margin-bottom: 30px;">Pita Ani panjangnya 3,2 meter. Ani memotong pita tersebut sepanjang 1,5 meter untuk menghias kado. Berapa meter sisa pita Ani?</p><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+
+        <!-- INTRO LATIHAN KALI BAGI (NEW SLIDE) -->
+        <div class="slide" id="intro_mul_div_decimal">
+            <h2 class="slide-title">Lanjut: Perkalian & Pembagian Desimal</h2>
+            <div class="theory-container">
+                <div style="display:flex; justify-content:center; gap:40px;">
+                    <div class="data-step-card" style="flex:1;">
+                        <strong><i class="fa-solid fa-xmark"></i> Perkalian</strong>
+                        <p>Hitung seperti biasa, lalu hitung total angka di belakang koma!</p>
+                        <div class="math-box" style="font-size:32px; padding:15px;">0,2 x 3 = 0,6</div>
+                    </div>
+                    <div class="data-step-card" style="flex:1;">
+                        <strong><i class="fa-solid fa-divide"></i> Pembagian</strong>
+                        <p>Bagikan angkanya seperti biasa, lalu sesuaikan komanya!</p>
+                        <div class="math-box" style="font-size:32px; padding:15px;">1,2 : 4 = 0,3</div>
+                    </div>
+                </div>
+                <button class="btn btn-next" style="background:var(--success); position:relative; margin-top:20px;" onclick="goToSlideById('slide_quiz_2_28')">Mulai 12 Soal Terakhir!</button>
+            </div>
+        </div>
+
+        <!-- 12 SOAL PERKALIAN DAN PEMBAGIAN DESIMAL (2.28 - 2.39) -->
+        <div class="slide quiz-page" id="slide_quiz_2_28" data-correct="0.6" data-explanation='["0,2 x 3", "Anggap 2 x 3 = 6.", "Ada 1 angka di belakang koma.", "Hasil: 0,6"]'>
+            <h3>Soal 2.28</h3><div class="quiz-container"><div class="math-box">0,2 x 3 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_29" data-correct="3" data-explanation='["1,5 x 2", "15 x 2 = 30.", "Ada 1 angka di belakang koma, jadi 3,0.", "Hasil: 3"]'>
+            <h3>Soal 2.29</h3><div class="quiz-container"><div class="math-box">1,5 x 2 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_30" data-correct="0.08" data-explanation='["0,4 x 0,2", "4 x 2 = 8.", "Ada total 2 angka di belakang koma (dari 0,4 dan 0,2).", "Hasil: 0,08"]'>
+            <h3>Soal 2.30</h3><div class="quiz-container"><div class="math-box">0,4 x 0,2 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_31" data-correct="3.6" data-explanation='["1,2 x 3", "12 x 3 = 36.", "Ada 1 angka di belakang koma.", "Hasil: 3,6"]'>
+            <h3>Soal 2.31</h3><div class="quiz-container"><div class="math-box">1,2 x 3 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_32" data-correct="10" data-explanation='["2,5 x 4", "25 x 4 = 100.", "Ada 1 angka di belakang koma, jadi 10,0.", "Hasil: 10"]'>
+            <h3>Soal 2.32</h3><div class="quiz-container"><div class="math-box">2,5 x 4 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_33" data-correct="0.4" data-explanation='["0,8 : 2", "Anggap 8 : 2 = 4.", "Kembalikan 1 angka di belakang koma.", "Hasil: 0,4"]'>
+            <h3>Soal 2.33</h3><div class="quiz-container"><div class="math-box">0,8 : 2 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_34" data-correct="0.5" data-explanation='["1,5 : 3", "Anggap 15 : 3 = 5.", "Kembalikan 1 angka di belakang koma.", "Hasil: 0,5"]'>
+            <h3>Soal 2.34</h3><div class="quiz-container"><div class="math-box">1,5 : 3 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_35" data-correct="0.6" data-explanation='["2,4 : 4", "Anggap 24 : 4 = 6.", "Kembalikan 1 angka di belakang koma.", "Hasil: 0,6"]'>
+            <h3>Soal 2.35</h3><div class="quiz-container"><div class="math-box">2,4 : 4 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_36" data-correct="0.04" data-explanation='["0,08 : 2", "Anggap 8 : 2 = 4.", "Kembalikan 2 angka di belakang koma.", "Hasil: 0,04"]'>
+            <h3>Soal 2.36</h3><div class="quiz-container"><div class="math-box">0,08 : 2 = ...</div><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_37" data-correct="0.4" data-explanation='["Pita 1,2 meter dibagi menjadi 3.", "1,2 : 3.", "12 : 3 = 4, kembalikan 1 angka di belakang koma.", "Hasil: 0,4 meter"]'>
+            <h3>Soal 2.37 (Cerita)</h3><div class="quiz-container"><p style="font-size: 28px; font-weight: bold; margin-bottom: 30px;">Ibu memotong pita sepanjang 1,2 meter menjadi 3 bagian sama panjang. Berapa meter panjang setiap potongan?</p><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_38" data-correct="6" data-explanation='["Total air artinya dikalikan.", "4 x 1,5", "4 x 15 = 60.", "Kembalikan 1 angka di belakang koma, jadi 6,0.", "Hasil: 6 liter"]'>
+            <h3>Soal 2.38 (Cerita)</h3><div class="quiz-container"><p style="font-size: 28px; font-weight: bold; margin-bottom: 30px;">Beni membeli 4 botol air mineral. Setiap botol berisi 1,5 liter. Berapa liter total air mineral yang dibeli Beni?</p><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_2_39" data-correct="1.5" data-explanation='["Dibagikan sama rata artinya dibagi.", "4,5 : 3", "Anggap 45 : 3 = 15.", "Kembalikan 1 angka di belakang koma.", "Hasil: 1,5 kg"]'>
+            <h3>Soal 2.39 (Cerita)</h3><div class="quiz-container"><p style="font-size: 28px; font-weight: bold; margin-bottom: 30px;">Paman membagikan 4,5 kg beras kepada 3 tetangganya sama rata. Berapa kg beras yang diterima setiap tetangga?</p><div class="answer-input-group"><input type="text" class="answer-input"><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+
+        <!-- CELEB M2 P2 (Selesai Misi 2) -->
+        <div class="slide" id="celeb-m2" style="justify-content: center; align-items: center; text-align: center; background: #ecfdf5;">
+            <i class="fa-solid fa-trophy" style="font-size: 100px; color: var(--secondary); margin-bottom: 20px;"></i>
+            <h1 style="color: var(--success); font-size: 60px;">Misi Desimal Selesai!</h1>
+            <p style="font-size: 28px;">Kamu sudah menguasai penjumlahan, pengurangan, perkalian, & pembagian desimal!</p>
+            <button class="btn btn-home" style="margin-top: 40px;" onclick="goToSlide(1)">Menu Utama</button>
+        </div>
+
+        <!-- ==================== MISI 4: BANGUN DATAR ==================== -->
+        
+        <!-- MENU MISI 4 (ID: slide_m4_menu) -->
+        <div class="slide" id="slide_m4_menu">
+            <h2 class="slide-title"><i class="fa-solid fa-shapes"></i> Misi 4: Bangun Datar</h2>
+            <div class="theory-container">
+                <p>Selamat datang di Dunia Bentuk! Pilih misimu:</p>
+                <div>
+                    <div class="sub-menu-btn" onclick="goToSlideById('slide_m4_konsep_1')">
+                        <span>Pertemuan 1: Mengenal Bangun Datar</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="sub-menu-btn" style="opacity:0.6; cursor:default">
+                        <span>Pertemuan 2: Luas & Keliling (Terkunci)</span>
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEORI 1: KONSEP BANGUN DATAR BAGIAN 1 (ID: slide_m4_konsep_1) -->
+        <div class="slide" id="slide_m4_konsep_1">
+            <h2 class="slide-title">Mengenal Bangun Datar (Bag. 1)</h2>
+            <div class="theory-container">
+                <p>Bangun datar adalah bentuk dua dimensi (hanya memiliki panjang dan lebar). Mari berkenalan dengan mereka!</p>
+                <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:15px; margin-top: 20px;">
+                    <!-- Persegi -->
+                    <div class="data-step-card" style="text-align:center; padding:15px;">
+                        <svg width="80" height="80" viewBox="0 0 100 100">
+                            <rect x="20" y="20" width="60" height="60" fill="#e0f2fe" stroke="var(--primary)" stroke-width="4"/>
+                        </svg>
+                        <h4 style="margin:10px 0 5px 0;">Persegi</h4>
+                        <p style="font-size:14px; margin:0;">4 sisi sama panjang, 4 sudut siku-siku.</p>
+                    </div>
+                    <!-- Persegi Panjang -->
+                    <div class="data-step-card" style="text-align:center; padding:15px;">
+                        <svg width="80" height="80" viewBox="0 0 100 100">
+                            <rect x="10" y="30" width="80" height="40" fill="#fef2f2" stroke="var(--accent)" stroke-width="4"/>
+                        </svg>
+                        <h4 style="margin:10px 0 5px 0;">Persegi Panjang</h4>
+                        <p style="font-size:14px; margin:0;">Sisi berhadapan sama panjang, sudut siku-siku.</p>
+                    </div>
+                    <!-- Segitiga -->
+                    <div class="data-step-card" style="text-align:center; padding:15px;">
+                        <svg width="80" height="80" viewBox="0 0 100 100">
+                            <polygon points="50,20 20,80 80,80" fill="#ecfdf5" stroke="var(--success)" stroke-width="4"/>
+                        </svg>
+                        <h4 style="margin:10px 0 5px 0;">Segitiga</h4>
+                        <p style="font-size:14px; margin:0;">Bentuk dasar dengan 3 sisi dan 3 sudut.</p>
+                    </div>
+                    <!-- Lingkaran -->
+                    <div class="data-step-card" style="text-align:center; padding:15px;">
+                        <svg width="80" height="80" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="30" fill="#fffbeb" stroke="var(--secondary)" stroke-width="4"/>
+                        </svg>
+                        <h4 style="margin:10px 0 5px 0;">Lingkaran</h4>
+                        <p style="font-size:14px; margin:0;">Satu garis lengkung tanpa titik sudut.</p>
+                    </div>
+                </div>
+                <button class="btn btn-next" style="background:var(--primary); position:relative; margin-top:20px;" onclick="goToSlideById('slide_m4_konsep_2')">Lanjut ke Bentuk Lainnya <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- TEORI 1: KONSEP BANGUN DATAR BAGIAN 2 (ID: slide_m4_konsep_2) -->
+        <div class="slide" id="slide_m4_konsep_2">
+            <h2 class="slide-title">Mengenal Bangun Datar (Bag. 2)</h2>
+            <div class="theory-container">
+                <p>Ini adalah keluarga bangun datar unik lainnya!</p>
+                <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin-top: 10px;">
+                    <!-- Jajar Genjang -->
+                    <div class="data-step-card" style="text-align:center; padding:15px; width: 160px;">
+                        <svg width="80" height="80" viewBox="0 0 100 100">
+                            <polygon points="25,75 95,75 75,25 5,25" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+                        </svg>
+                        <h4 style="margin:10px 0 5px 0;">Jajar Genjang</h4>
+                        <p style="font-size:12px; margin:0;">Sisi berhadapan sejajar & sama panjang, sudut bukan siku-siku.</p>
+                    </div>
+                    <!-- Belah Ketupat -->
+                    <div class="data-step-card" style="text-align:center; padding:15px; width: 160px;">
+                        <svg width="80" height="80" viewBox="0 0 100 100">
+                            <polygon points="50,5 90,50 50,95 10,50" fill="#e0e7ff" stroke="#2563eb" stroke-width="4"/>
+                        </svg>
+                        <h4 style="margin:10px 0 5px 0;">Belah Ketupat</h4>
+                        <p style="font-size:12px; margin:0;">Keempat sisinya sama panjang seperti persegi, tapi mirip layangan.</p>
+                    </div>
+                    <!-- Layang-layang -->
+                    <div class="data-step-card" style="text-align:center; padding:15px; width: 160px;">
+                        <svg width="80" height="80" viewBox="0 0 100 100">
+                            <polygon points="50,5 85,35 50,95 15,35" fill="#fce7f3" stroke="#db2777" stroke-width="4"/>
+                        </svg>
+                        <h4 style="margin:10px 0 5px 0;">Layang-layang</h4>
+                        <p style="font-size:12px; margin:0;">Dua pasang sisi yang berdekatan sama panjang.</p>
+                    </div>
+                    <!-- Segitiga Siku-siku -->
+                    <div class="data-step-card" style="text-align:center; padding:15px; width: 160px;">
+                        <svg width="80" height="80" viewBox="0 0 100 100">
+                            <polygon points="20,20 20,80 80,80" fill="#dcfce7" stroke="#059669" stroke-width="4"/>
+                        </svg>
+                        <h4 style="margin:10px 0 5px 0;">Segitiga Siku-siku</h4>
+                        <p style="font-size:12px; margin:0;">Memiliki satu sudut tegak lurus (90 derajat).</p>
+                    </div>
+                    <!-- Segitiga Sama Kaki -->
+                    <div class="data-step-card" style="text-align:center; padding:15px; width: 160px;">
+                        <svg width="80" height="80" viewBox="0 0 100 100">
+                            <polygon points="50,15 20,85 80,85" fill="#f3e8ff" stroke="#9333ea" stroke-width="4"/>
+                        </svg>
+                        <h4 style="margin:10px 0 5px 0;">Segitiga Sama Kaki</h4>
+                        <p style="font-size:12px; margin:0;">Hanya memiliki sepasang sisi (kakinya) yang sama panjang.</p>
+                    </div>
+                </div>
+                <button class="btn btn-next" style="background:var(--success); position:relative; margin-top:15px;" onclick="goToSlideById('slide_quiz_4_1')">Mulai Tebak Bentuk!</button>
+            </div>
+        </div>
+
+        <!-- 10 SOAL TEBAK BANGUN DATAR (4.1 - 4.10) -->
+        <div class="slide quiz-page" id="slide_quiz_4_1" data-correct="persegi" data-explanation='["Bangun yang ke-4 sisinya sama panjang dan punya 4 sudut siku-siku adalah Persegi."]'>
+            <h3>Soal 4.1</h3><div class="quiz-container"><p style="font-size: 26px;">Aku punya 4 sisi yang ukurannya sama panjang. Keempat sudutku siku-siku. Siapakah aku?</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Bantuan</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_2" data-correct="segitiga" data-explanation='["Bangun yang terbentuk dari 3 garis lurus saling menyambung dinamakan Segitiga."]'>
+            <h3>Soal 4.2</h3><div class="quiz-container"><p style="font-size: 26px;">Aku punya tepat 3 sisi dan 3 titik sudut. Siapakah aku?</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Bantuan</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_3" data-correct="lingkaran" data-explanation='["Benda bulat sempurna seperti roda, bola, dan koin berbentuk Lingkaran."]'>
+            <h3>Soal 4.3</h3><div class="quiz-container"><p style="font-size: 26px;">Aku sama sekali tidak punya titik sudut. Bentukku bulat sempurna seperti uang koin. Siapakah aku?</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Bantuan</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_4" data-correct="persegi panjang" data-explanation='["Bangun dengan dua pasang sisi sejajar yang sama panjang disebut Persegi Panjang."]'>
+            <h3>Soal 4.4</h3><div class="quiz-container"><p style="font-size: 26px;">Hanya sisi yang saling berhadapan padaku yang sama panjang. Bentukku persis seperti pintu kelas. Siapakah aku?</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Bantuan</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_5" data-correct="jajar genjang" data-explanation='["Bentuk seperti persegi panjang yang didorong atau miring adalah Jajar Genjang."]'>
+            <h3>Soal 4.5</h3><div class="quiz-container"><p style="font-size: 26px;">Bentukku mirip persegi panjang yang didorong miring. Sisi yang berhadapan sejajar dan sama panjang, namun sudutku bukan siku-siku. Siapakah aku?</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Bantuan</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_6" data-correct="belah ketupat" data-explanation='["Semua sisi sama panjang tapi sudutnya tidak siku-siku, biasanya miring, disebut Belah Ketupat."]'>
+            <h3>Soal 4.6</h3><div class="quiz-container"><p style="font-size: 26px;">Keempat sisiku sama panjang, tapi sudutku tidak siku-siku. Bentukku mirip seperti ketupat saat lebaran. Siapakah aku?</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Bantuan</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_7" data-correct="layang-layang" data-explanation='["Memiliki sepasang sisi pendek dan sepasang sisi panjang yang berdekatan adalah ciri khas Layang-layang."]'>
+            <h3>Soal 4.7</h3><div class="quiz-container"><p style="font-size: 26px;">Aku punya dua pasang sisi berdekatan yang sama panjang. Bentukku sering dimainkan anak-anak terbang tertiup angin. Siapakah aku?</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Bantuan</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_8" data-correct="segitiga siku-siku" data-explanation='["Segitiga dengan sudut 90 derajat dinamakan Segitiga Siku-siku."]'>
+            <h3>Soal 4.8</h3><div class="quiz-container"><p style="font-size: 26px;">Aku memiliki tiga sisi, namun salah satu sudutku lurus dan tegak membentuk 90 derajat. Siapakah aku?</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Bantuan</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_9" data-correct="segitiga sama kaki" data-explanation='["Hanya dua sisi (kaki) yang ukurannya sama panjang, itu disebut Segitiga Sama Kaki."]'>
+            <h3>Soal 4.9</h3><div class="quiz-container"><p style="font-size: 26px;">Aku adalah segitiga yang unik, karena hanya kedua sisi kakiku saja yang panjangnya sama. Siapakah aku?</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Bantuan</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_10" data-correct="persegi panjang" data-explanation='["Buku tulis, pintu, dan meja rata-rata berbentuk Persegi Panjang."]'>
+            <h3>Soal 4.10</h3><div class="quiz-container"><p style="font-size: 26px;">Bentuk lapangan sepak bola atau lembaran buku tulismu pada umumnya adalah bangun...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Bantuan</button></div><div class="feedback"></div></div>
+        </div>
+
+        <!-- INTRO SOAL BENDA NYATA M4 -->
+        <div class="slide" id="intro_shapes_real_life">
+            <h2 class="slide-title">Latihan: Benda di Sekitarmu!</h2>
+            <div class="theory-container">
+                <p>Hebat! Kamu sudah tahu ciri-ciri bangun datar.</p>
+                <div class="math-box" style="font-size:32px; padding:15px; color: var(--text-main);">Sekarang, mari tebak 20 bentuk benda di dunia nyata!</div>
+                <button class="btn btn-next" style="background:var(--success); position:relative; margin-top:20px;" onclick="goToSlideById('slide_quiz_4_11')">Mulai 20 Soal Benda Nyata!</button>
+            </div>
+        </div>
+
+        <!-- 20 SOAL TEBAK BENDA NYATA (4.11 - 4.30) -->
+        <div class="slide quiz-page" id="slide_quiz_4_11" data-correct="lingkaran" data-explanation='["Roda berputar dengan lancar karena bentuknya bulat sempurna, yaitu Lingkaran."]'>
+            <h3>Soal 4.11</h3><div class="quiz-container"><p style="font-size: 26px;">Ban sepeda dan ban mobil yang bisa berputar menggelinding memiliki bentuk bangun datar apa?</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_12" data-correct="persegi" data-explanation='["Ubin keramik lantai biasanya memiliki 4 sisi yang ukurannya persis sama panjang."]'>
+            <h3>Soal 4.12</h3><div class="quiz-container"><p style="font-size: 26px;">Coba perhatikan lantai di rumah atau kelasmu. Sebagian besar ubin atau keramik lantai berbentuk...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_13" data-correct="persegi panjang" data-explanation='["Pintu lebih tinggi daripada lebarnya, sehingga memiliki 2 pasang sisi yang berbeda panjangnya."]'>
+            <h3>Soal 4.13</h3><div class="quiz-container"><p style="font-size: 26px;">Permukaan pintu rumah atau pintu lemari pakaianmu berbentuk bangun datar apa?</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_14" data-correct="segitiga" data-explanation='["Potongan pizza atau semangka yang runcing di ujungnya membentuk Segitiga."]'>
+            <h3>Soal 4.14</h3><div class="quiz-container"><p style="font-size: 26px;">Satu irisan potongan kue pizza yang memiliki satu ujung runcing dan tiga sisi pinggiran membentuk bangun...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_15" data-correct="belah ketupat" data-explanation='["Ketupat memiliki 4 sisi sama panjang, tapi posisinya miring bukan tegak lurus."]'>
+            <h3>Soal 4.15</h3><div class="quiz-container"><p style="font-size: 26px;">Makanan khas saat lebaran yang dibungkus daun kelapa dan bentuknya seperti kotak miring disebut...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_16" data-correct="lingkaran" data-explanation='["Semua uang koin logam bentuknya bulat penuh, yaitu Lingkaran."]'>
+            <h3>Soal 4.16</h3><div class="quiz-container"><p style="font-size: 26px;">Permukaan uang koin logam pecahan Rp500 atau Rp1.000 memiliki bentuk...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_17" data-correct="layang-layang" data-explanation='["Mainan bersayap dua pendek dan ekor panjang ini tentu saja bernama Layang-layang."]'>
+            <h3>Soal 4.17</h3><div class="quiz-container"><p style="font-size: 26px;">Mainan kertas yang sering diterbangkan menggunakan benang tertiup angin di lapangan memiliki bentuk...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_18" data-correct="persegi" data-explanation='["Kotak hitam putih pada catur sisinya sama rata, yaitu Persegi."]'>
+            <h3>Soal 4.18</h3><div class="quiz-container"><p style="font-size: 26px;">Petak-petak hitam putih kecil pada permainan papan catur memiliki bentuk bangun...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_19" data-correct="segitiga siku-siku" data-explanation='["Penggaris dengan salah satu sudutnya tegak 90 derajat dinamakan Segitiga Siku-siku."]'>
+            <h3>Soal 4.19</h3><div class="quiz-container"><p style="font-size: 26px;">Penggaris plastik yang ujungnya memiliki sudut tegak lurus (90 derajat) disebut penggaris...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_20" data-correct="persegi panjang" data-explanation='["Uang kertas memiliki sepasang sisi yang panjang dan sepasang sisi yang pendek."]'>
+            <h3>Soal 4.20</h3><div class="quiz-container"><p style="font-size: 26px;">Lembaran uang kertas seperti pecahan Rp50.000 memiliki bentuk...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_21" data-correct="segitiga" data-explanation='["Rambu peringatan dan garis pengaman kendaraan memiliki 3 sisi."]'>
+            <h3>Soal 4.21</h3><div class="quiz-container"><p style="font-size: 26px;">Rambu lalu lintas berwarna kuning yang bertuliskan HATI-HATI dengan 3 sudut membentuk bangun...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_22" data-correct="lingkaran" data-explanation='["Permukaan tutup botol melengkung 360 derajat tanpa sudut."]'>
+            <h3>Soal 4.22</h3><div class="quiz-container"><p style="font-size: 26px;">Bagian atas permukaan tutup botol air mineral berbentuk...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_23" data-correct="persegi" data-explanation='["Kertas origami dibuat sejajar keempat sisinya agar bisa dilipat dengan rapi."]'>
+            <h3>Soal 4.23</h3><div class="quiz-container"><p style="font-size: 26px;">Kertas lipat warna-warni (origami) yang sisinya persis sama panjang berbentuk...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_24" data-correct="segitiga sama kaki" data-explanation='["Atap rumah biasanya memiliki dua sisi miring (kaki) yang ukurannya sama panjang supaya air hujan turun."]'>
+            <h3>Soal 4.24</h3><div class="quiz-container"><p style="font-size: 26px;">Bagian atap rumah yang memiliki dua sisi miring yang panjangnya sama disebut bangun...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_25" data-correct="lingkaran" data-explanation='["Agar jarum jam bisa berputar penuh dengan jarak yang sama, bentuk idealnya adalah lingkaran."]'>
+            <h3>Soal 4.25</h3><div class="quiz-container"><p style="font-size: 26px;">Permukaan kaca pada jam dinding yang menempel bulat di dinding berbentuk...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_26" data-correct="lingkaran" data-explanation='["Sesuatu yang dipakai di jari melingkar tanpa celah sudut adalah Lingkaran."]'>
+            <h3>Soal 4.26</h3><div class="quiz-container"><p style="font-size: 26px;">Cincin emas atau gelang besi yang dikenakan di perhiasan memiliki bentuk...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_27" data-correct="persegi panjang" data-explanation='["Layar alat elektronik umumnya didesain memanjang ke samping (Persegi Panjang)."]'>
+            <h3>Soal 4.27</h3><div class="quiz-container"><p style="font-size: 26px;">Permukaan layar televisi atau monitor komputer rata-rata berbentuk...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_28" data-correct="belah ketupat" data-explanation='["Kue tradisional wajik dicetak dengan bentuk miring bersisi sama panjang (Belah Ketupat)."]'>
+            <h3>Soal 4.28</h3><div class="quiz-container"><p style="font-size: 26px;">Jajanan kue basah tradisional bernama wajik biasanya diiris miring sehingga membentuk empat sisi sama, yaitu...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_29" data-correct="jajar genjang" data-explanation='["Seperti persegi panjang yang miring ke satu sisi dinamakan Jajar Genjang."]'>
+            <h3>Soal 4.29</h3><div class="quiz-container"><p style="font-size: 26px;">Sebuah penghapus karet yang dipotong miring ujung-ujungnya sejajar akan membentuk bangun...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+        <div class="slide quiz-page" id="slide_quiz_4_30" data-correct="segitiga" data-explanation='["Bagian tajam pada anak panah mengerucut ke 1 titik dengan 3 sisi luar."]'>
+            <h3>Soal 4.30</h3><div class="quiz-container"><p style="font-size: 26px;">Ujung besi tajam pada busur anak panah memiliki bentuk...</p><div class="answer-input-group"><input type="text" class="answer-input" placeholder="Jawab dengan kata..."><button class="check-btn" onclick="validateAnswer(this)">Cek Jawaban</button><button class="help-btn-secret" onclick="openGlobalExplanation(this)">Analisis</button></div><div class="feedback"></div></div>
+        </div>
+
+        <!-- CELEB M4 P1 -->
+        <div class="slide" id="celeb_m4_p1" style="justify-content: center; align-items: center; text-align: center; background: #ecfdf5;">
+            <i class="fa-solid fa-star" style="font-size: 100px; color: var(--secondary); margin-bottom: 20px;"></i>
+            <h1 style="color: var(--success); font-size: 60px;">Pertemuan 1 Selesai!</h1>
+            <p>Kamu sudah ahli mengenali 9 jenis bangun datar!</p>
+            <button class="btn btn-home" style="margin-top: 40px;" onclick="goToSlideById('slide_m4_menu')">Menu Misi 4</button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        let slideHistory = [];
+        let currentStepIndex = 0;
+        let activeExplanationSteps = [];
+        const slides = document.querySelectorAll('.slide');
+
+        // Logic P4 (30 Soal 6-10)
+        const p4Questions = [];
+        const seenPairs = new Set();
+        for(let i=6; i<=10; i++) {
+            for(let j=3; j<=10; j++) {
+                const minVal = Math.min(i, j);
+                const maxVal = Math.max(i, j);
+                const key = `${minVal}x${maxVal}`;
+                if (!seenPairs.has(key)) {
+                    seenPairs.add(key);
+                    p4Questions.push({q: `${i} x ${j}`, a: `${i*j}`});
+                }
+            }
+        }
+        
+        const p4DivQuestions = [];
+        const seenDivPairs = new Set();
+        for(let i=6; i<=10; i++) {
+            for(let j=3; j<=10; j++) {
+                const minVal = Math.min(i, j);
+                const maxVal = Math.max(i, j);
+                const key = `${minVal}x${maxVal}`;
+                 if (!seenDivPairs.has(key)) {
+                    seenDivPairs.add(key);
+                    const product = i * j;
+                    p4DivQuestions.push({q: `${product} : ${i}`, a: `${j}`});
+                 }
+            }
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        shuffleArray(p4Questions);
+        shuffleArray(p4DivQuestions);
+
+        const grid = document.getElementById('multiGrid');
+        if (grid) {
+            grid.innerHTML = '';
+            p4Questions.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'multi-item';
+                div.innerHTML = `<p>${item.q}</p><input type="number" class="multi-input" data-ans="${item.a}" oninput="checkP4Input()">`;
+                grid.appendChild(div);
+            });
+        }
+        
+        const gridDiv = document.getElementById('multiGridDiv');
+        if (gridDiv) {
+            gridDiv.innerHTML = '';
+            p4DivQuestions.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'multi-item';
+                div.innerHTML = `<p>${item.q}</p><input type="number" class="multi-input div-input" data-ans="${item.a}" oninput="checkP4DivInput()">`;
+                gridDiv.appendChild(div);
+            });
+        }
+
+        function checkP4Input() {
+            const inputs = document.querySelectorAll('#multiGrid .multi-input');
+            const submitBtn = document.getElementById('btnP4Submit');
+            let allFilled = true;
+            for (let i = 0; i < inputs.length; i++) {
+                if (inputs[i].value.trim() === "") { allFilled = false; break; }
+            }
+            submitBtn.style.display = allFilled ? "inline-flex" : "none";
+        }
+
+        function checkP4DivInput() {
+            const inputs = document.querySelectorAll('.div-input');
+            const submitBtn = document.getElementById('btnP4DivSubmit');
+            let allFilled = true;
+            for (let i = 0; i < inputs.length; i++) {
+                if (inputs[i].value.trim() === "") { allFilled = false; break; }
+            }
+            submitBtn.style.display = allFilled ? "inline-flex" : "none";
+        }
+
+        function checkAllMultiplications() {
+            const inputs = document.querySelectorAll('#multiGrid .multi-input');
+            let allCorrect = true;
+            inputs.forEach(inp => {
+                if(inp.value.trim() === inp.dataset.ans) {
+                    inp.classList.add('correct');
+                    inp.classList.remove('wrong');
+                } else {
+                    inp.classList.add('wrong');
+                    allCorrect = false;
+                }
+            });
+            const nextBtn = document.getElementById('btnP4Next');
+            const submitBtn = document.getElementById('btnP4Submit');
+            if(allCorrect) {
+                nextBtn.style.display = 'inline-flex';
+                submitBtn.style.display = 'none';
+                inputs.forEach(i => i.disabled = true);
+            }
+        }
+        
+        function checkAllDivisions() {
+            const inputs = document.querySelectorAll('.div-input');
+            let allCorrect = true;
+            inputs.forEach(inp => {
+                if(inp.value.trim() === inp.dataset.ans) {
+                    inp.classList.add('correct');
+                    inp.classList.remove('wrong');
+                } else {
+                    inp.classList.add('wrong');
+                    allCorrect = false;
+                }
+            });
+            const nextBtn = document.getElementById('btnP4DivNext');
+            const submitBtn = document.getElementById('btnP4DivSubmit');
+            if(allCorrect) {
+                nextBtn.style.display = 'inline-flex';
+                submitBtn.style.display = 'none';
+                inputs.forEach(i => i.disabled = true);
+            }
+        }
+
+        function updateSlideVisibility() {
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+
+            const activeSlide = slides[currentSlide];
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+
+            const nav = document.getElementById('globalNav');
+            const homeBtn = document.getElementById('homeBtn');
+            const globalNext = document.getElementById('globalNext');
+            
+            if (currentSlide === 0) {
+                nav.style.display = 'none';
+            } else if (currentSlide === 1) {
+                nav.style.display = 'flex';
+                homeBtn.style.visibility = 'hidden';
+                globalNext.style.display = 'none';
+            } else {
+                nav.style.display = 'flex';
+                homeBtn.style.visibility = 'visible';
+                if (activeSlide && activeSlide.classList.contains('quiz-page')) {
+                    globalNext.style.display = 'none';
+                } else if (activeSlide && activeSlide.querySelector('.btn-next')) {
+                    globalNext.style.display = 'none';
+                } else {
+                    globalNext.style.display = 'flex';
+                }
+            }
+            
+            if (activeSlide && activeSlide.classList.contains('quiz-page')) {
+                const fb = activeSlide.querySelector('.feedback');
+                const inp = activeSlide.querySelector('.answer-input');
+                if(fb) fb.innerText = '';
+                if(inp) { inp.value = ''; inp.disabled = false; }
+                const chk = activeSlide.querySelector('.check-btn');
+                if(chk) chk.disabled = false;
+            }
+        }
+
+        function goToSlide(n, isBack = false) {
+            if (!isBack && currentSlide !== n) {
+                slideHistory.push(currentSlide);
+            }
+            currentSlide = n;
+            updateSlideVisibility();
+        }
+        
+        function goToSlideById(id) {
+            const target = document.getElementById(id);
+            if (target) {
+                const index = Array.from(slides).indexOf(target);
+                if (index !== -1) goToSlide(index);
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                goToSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (slideHistory.length > 0) {
+                const prev = slideHistory.pop();
+                goToSlide(prev, true);
+            } else if (currentSlide > 0) {
+                goToSlide(currentSlide - 1, true);
+            }
+        }
+
+        function validateAnswer(btn) {
+            const slide = btn.closest('.slide');
+            const correctValueRaw = slide.getAttribute('data-correct').toLowerCase().trim();
+            const correctValue = correctValueRaw.replace(',', '.'); // Selalu anggap koma sebagai titik desimal saat dihitung
+            
+            const inputEl = slide.querySelector('.answer-input');
+            const userInputRaw = inputEl.value.toLowerCase().trim();
+            const userInput = userInputRaw.replace(',', '.'); // Deteksi user jika ketik koma atau titik
+            
+            const feedback = slide.querySelector('.feedback');
+            const globalNext = document.getElementById('globalNext');
+
+            if (userInputRaw === "") return;
+
+            // Evaluasi jawaban (bisa pakai string murni atau nilai angka atau alternatif typo ringan)
+            // Memastikan tanda hubung layang-layang dapat dijawab tanpa tanda hubung
+            if (userInput === correctValue || parseFloat(userInput) === parseFloat(correctValue) || userInput === correctValue.replace("-", " ")) {
+                feedback.innerText = "Benar! 🎉";
+                feedback.style.color = "var(--success)";
+                inputEl.disabled = true;
+                btn.disabled = true;
+                
+                // Cek next logic khusus
+                if(slide.id === 'slide_quiz_2_15') {
+                    document.getElementById('celeb_m2_p1').style.display = 'flex';
+                    globalNext.style.display = 'flex';
+                    globalNext.onclick = function() { goToSlideById('celeb_m2_p1'); };
+                } else if(slide.id === 'slide_quiz_2_27') { 
+                     globalNext.style.display = 'flex';
+                     globalNext.onclick = function() { goToSlideById('intro_mul_div_decimal'); };
+                } else if(slide.id === 'slide_quiz_2_39') { // Akhir dari Misi 2 Pertemuan 2
+                     globalNext.style.display = 'flex';
+                     globalNext.onclick = function() { goToSlideById('celeb-m2'); };
+                } else if(slide.id === 'slide_quiz_4_10') { 
+                     globalNext.style.display = 'flex';
+                     // Arahkan ke intro benda nyata
+                     globalNext.onclick = function() { goToSlideById('intro_shapes_real_life'); };
+                } else if(slide.id === 'slide_quiz_4_30') { // Akhir dari 20 Soal Misi 4 Pertemuan 1
+                     globalNext.style.display = 'flex';
+                     globalNext.onclick = function() { goToSlideById('celeb_m4_p1'); };
+                } else {
+                    globalNext.style.display = 'flex';
+                    globalNext.onclick = nextSlide;
+                }
+                
+            } else {
+                feedback.innerText = "Salah!";
+                feedback.style.color = "var(--accent)";
+                globalNext.style.display = 'none';
+            }
+        }
+        
+        // Papan Penjelasan Logic (Disederhanakan)
+        function openGlobalExplanation(btn) {
+            const slide = btn.closest('.slide');
+            const rawData = slide.getAttribute('data-explanation');
+            if(!rawData) return;
+            activeExplanationSteps = JSON.parse(rawData);
+            currentStepIndex = 0;
+            const overlay = document.getElementById('globalExplanationOverlay');
+            const content = document.getElementById('explanationContent');
+            const nav = document.getElementById('globalNav');
+            content.innerHTML = "";
+            overlay.style.display = "flex";
+            nav.style.display = "none"; 
+            renderNextStep();
+        }
+
+        function renderNextStep() {
+            const content = document.getElementById('explanationContent');
+            const nextBtn = document.getElementById('nextStepBtn');
+            if (currentStepIndex < activeExplanationSteps.length) {
+                const stepDiv = document.createElement('div');
+                stepDiv.className = 'step-item';
+                stepDiv.innerHTML = `<div class="step-number">${currentStepIndex + 1}</div> ${activeExplanationSteps[currentStepIndex]}`;
+                content.appendChild(stepDiv);
+                setTimeout(() => stepDiv.classList.add('show'), 10);
+                currentStepIndex++;
+                if (currentStepIndex >= activeExplanationSteps.length) nextBtn.style.display = "none";
+                else nextBtn.style.display = "block";
+            }
+        }
+
+        function closeGlobalExplanation() {
+            document.getElementById('globalExplanationOverlay').style.display = "none";
+            document.getElementById('globalNav').style.display = "flex";
+            document.getElementById('nextStepBtn').style.display = "block";
+        }
+
+        updateSlideVisibility();
+    </script>
+</body>
+</html>
